@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mật Mã Tự Do – Affiliate × AI | Lý Yên</title>
+  <style>
+    :root {
+      --pink: #e87ca0;
+      --gold: #d4a843;
+      --dark: #0a0a0f;
+      --dark2: #12121a;
+      --dark3: #1a1a28;
+      --text: #f0e8f5;
+      --muted: #9a8aaa;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--dark); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; line-height: 1.6; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(10,10,15,0.9); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(232,124,160,.15);
+    }
+    .nav-logo { font-size: 1.1rem; font-weight: 700; color: var(--pink); letter-spacing: 1px; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: .9rem; transition: color .2s; }
+    .nav-links a:hover { color: var(--pink); }
+    .nav-cta {
+      background: var(--pink); color: #fff; border: none;
+      padding: .5rem 1.2rem; border-radius: 2rem; font-size: .9rem;
+      font-weight: 600; cursor: pointer; transition: opacity .2s;
+    }
+    .nav-cta:hover { opacity: .85; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 7rem 2rem 4rem; text-align: center;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 0%, rgba(232,124,160,.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 80% 60%, rgba(212,168,67,.08) 0%, transparent 60%),
+        var(--dark);
+    }
+    .hero-badge {
+      display: inline-block; margin-bottom: 1.5rem;
+      background: rgba(212,168,67,.15); border: 1px solid rgba(212,168,67,.35);
+      color: var(--gold); padding: .35rem 1.1rem; border-radius: 2rem;
+      font-size: .8rem; letter-spacing: 1.5px; text-transform: uppercase;
+    }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 800; line-height: 1.2; max-width: 820px; margin: 0 auto 1.5rem; }
+    .accent-pink { color: var(--pink); }
+    .accent-gold { color: var(--gold); }
+    .hero-sub { font-size: 1.1rem; color: var(--muted); max-width: 560px; margin: 0 auto 2.5rem; }
+    .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink), #c0547a);
+      color: #fff; border: none; padding: .85rem 2rem; border-radius: 2rem;
+      font-size: 1rem; font-weight: 700; cursor: pointer;
+      box-shadow: 0 0 28px rgba(232,124,160,.4); transition: transform .2s, box-shadow .2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 40px rgba(232,124,160,.55); }
+    .btn-secondary {
+      background: transparent; color: var(--text);
+      border: 1.5px solid rgba(255,255,255,.25); padding: .85rem 2rem; border-radius: 2rem;
+      font-size: 1rem; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; gap: .5rem; transition: border-color .2s, color .2s;
+    }
+    .btn-secondary:hover { border-color: var(--pink); color: var(--pink); }
+
+    .book-wrap {
+      margin: 3rem auto 0; position: relative;
+      width: fit-content; display: inline-block;
+    }
+    .book-wrap img {
+      width: min(380px, 85vw); border-radius: 12px;
+      box-shadow: 0 30px 80px rgba(0,0,0,.8), 0 0 60px rgba(212,168,67,.2);
+      display: block;
+    }
+    .book-glow {
+      position: absolute; inset: -30px;
+      background: radial-gradient(ellipse at center, rgba(212,168,67,.2), transparent 70%);
+      pointer-events: none; border-radius: 50%;
+    }
+
+    /* ── STATS ── */
+    .stats {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 2.5rem;
+      padding: 3rem 2rem;
+      border-top: 1px solid rgba(255,255,255,.06);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      background: var(--dark2);
+    }
+    .stat { text-align: center; }
+    .stat-num { font-size: 2rem; font-weight: 800; color: var(--gold); }
+    .stat-label { font-size: .85rem; color: var(--muted); margin-top: .2rem; }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 5rem 2rem; }
+    .section-label {
+      text-align: center; color: var(--pink); font-size: .78rem;
+      letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: .8rem;
+    }
+    h2.section-title {
+      text-align: center; font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+      font-weight: 800; max-width: 680px; margin: 0 auto 1rem;
+    }
+    .section-desc { text-align: center; color: var(--muted); max-width: 560px; margin: 0 auto 3.5rem; }
+
+    /* ── 5 DOORS ── */
+    .doors { background: var(--dark2); }
+    .doors-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+    }
+    .door-card {
+      background: var(--dark3); border: 1px solid rgba(212,168,67,.12);
+      border-radius: 16px; padding: 2rem 1.5rem;
+      transition: border-color .25s, transform .25s;
+    }
+    .door-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+    .door-num { font-size: 2.2rem; font-weight: 800; color: var(--gold); opacity: .35; line-height: 1; margin-bottom: .7rem; }
+    .door-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: .5rem; color: var(--gold); }
+    .door-card p { font-size: .9rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── AUTHOR ── */
+    .author-wrap {
+      display: flex; gap: 4rem; align-items: center;
+      max-width: 1000px; margin: 0 auto; flex-wrap: wrap;
+    }
+    .author-img-box {
+      flex: 0 0 280px; position: relative;
+    }
+    .author-img-box img {
+      width: 100%; border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.6), 0 0 40px rgba(212,168,67,.2);
+      display: block;
+    }
+    .author-img-placeholder {
+      width: 280px; height: 340px; border-radius: 20px;
+      background: linear-gradient(145deg, #1a1a28, #2a1a32);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,.6);
+    }
+    .author-badge-img {
+      position: absolute; bottom: -1rem; right: -1rem;
+      background: var(--gold); color: #000; padding: .5rem 1rem;
+      border-radius: 2rem; font-size: .8rem; font-weight: 800;
+    }
+    .author-text { flex: 1; min-width: 260px; }
+    .author-text h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: .3rem; }
+    .author-text .author-title { color: var(--gold); font-size: .95rem; margin-bottom: 1rem; letter-spacing: 1px; }
+    .author-text p { color: var(--muted); margin-bottom: 1rem; font-size: .95rem; }
+    .author-tags { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+    .tag {
+      background: rgba(212,168,67,.1); border: 1px solid rgba(212,168,67,.25);
+      color: var(--gold); padding: .3rem .85rem; border-radius: 2rem; font-size: .8rem;
+    }
+
+    /* ── BENEFITS ── */
+    .benefits { background: var(--dark2); }
+    .benefits-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+    }
+    .benefit-card {
+      background: var(--dark3); border: 1px solid rgba(255,255,255,.07);
+      border-radius: 16px; padding: 1.8rem;
+      display: flex; gap: 1rem; align-items: flex-start;
+      transition: border-color .2s;
+    }
+    .benefit-card:hover { border-color: rgba(212,168,67,.35); }
+    .benefit-icon { font-size: 1.8rem; flex-shrink: 0; }
+    .benefit-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: .4rem; }
+    .benefit-card p { font-size: .88rem; color: var(--muted); }
+
+    /* ── TESTIMONIALS ── */
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+    }
+    .testi-card {
+      background: var(--dark3); border: 1px solid rgba(255,255,255,.07);
+      border-radius: 16px; padding: 1.8rem;
+    }
+    .stars { color: var(--gold); font-size: 1.1rem; margin-bottom: .8rem; }
+    .testi-card p { font-size: .92rem; color: #ccc; font-style: italic; margin-bottom: 1.2rem; }
+    .testi-author { display: flex; align-items: center; gap: .8rem; }
+    .avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink), var(--gold));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: .9rem; color: #fff; flex-shrink: 0;
+    }
+    .author-name { font-weight: 700; font-size: .9rem; }
+    .author-role { font-size: .78rem; color: var(--muted); }
+
+    /* ── FAQ ── */
+    .faq { background: var(--dark2); }
+    .faq-list { max-width: 720px; margin: 0 auto; }
+    .faq-item { border-bottom: 1px solid rgba(255,255,255,.08); padding: 1.3rem 0; }
+    .faq-q {
+      display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer; font-weight: 600; font-size: 1rem; user-select: none;
+    }
+    .faq-q .faq-icon { color: var(--gold); font-size: 1.3rem; transition: transform .3s; flex-shrink: 0; margin-left: 1rem; }
+    .faq-a { display: none; color: var(--muted); font-size: .92rem; padding-top: .8rem; line-height: 1.7; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+    /* ── CTA / PAYMENT ── */
+    .cta-final {
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 50%, rgba(212,168,67,.12) 0%, transparent 70%),
+        var(--dark);
+      text-align: center; padding: 6rem 2rem;
+    }
+    .cta-final h2 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 800; max-width: 640px; margin: 0 auto 1.2rem; }
+    .cta-final > p { color: var(--muted); max-width: 480px; margin: 0 auto 2.5rem; }
+
+    .price-box {
+      display: inline-flex; flex-direction: column; align-items: center;
+      background: var(--dark3); border: 1px solid rgba(212,168,67,.35);
+      border-radius: 20px; padding: 2.5rem 3rem; margin-bottom: 2rem;
+    }
+    .price-label { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; }
+    .price-old { font-size: 1.2rem; color: var(--muted); text-decoration: line-through; margin: .3rem 0; }
+    .price-new { font-size: 2.8rem; font-weight: 900; color: var(--gold); }
+    .price-note { font-size: .82rem; color: var(--pink); margin-top: .4rem; }
+    .guarantee { margin-top: 1.2rem; font-size: .82rem; color: var(--muted); display: flex; align-items: center; gap: .4rem; justify-content: center; }
+
+    /* ── PAYMENT MODAL ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,.8); backdrop-filter: blur(6px);
+      align-items: center; justify-content: center; padding: 1rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--dark3); border: 1px solid rgba(212,168,67,.3);
+      border-radius: 24px; padding: 2.5rem; max-width: 480px; width: 100%;
+      position: relative; text-align: center;
+    }
+    .modal-close {
+      position: absolute; top: 1rem; right: 1.2rem;
+      background: none; border: none; color: var(--muted); font-size: 1.5rem;
+      cursor: pointer; line-height: 1;
+    }
+    .modal-close:hover { color: var(--text); }
+    .modal h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: .5rem; color: var(--gold); }
+    .modal .modal-sub { color: var(--muted); font-size: .9rem; margin-bottom: 1.5rem; }
+
+    .bank-info {
+      background: var(--dark2); border-radius: 16px; padding: 1.5rem;
+      margin: 1.2rem 0; text-align: left;
+    }
+    .bank-info .bank-row { display: flex; justify-content: space-between; align-items: center; padding: .5rem 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+    .bank-info .bank-row:last-child { border-bottom: none; }
+    .bank-info .bank-label { font-size: .8rem; color: var(--muted); }
+    .bank-info .bank-val { font-size: .95rem; font-weight: 700; color: var(--text); }
+    .bank-info .bank-val.highlight { color: var(--gold); font-size: 1.1rem; }
+    .copy-btn {
+      background: rgba(212,168,67,.15); border: 1px solid rgba(212,168,67,.3);
+      color: var(--gold); padding: .2rem .6rem; border-radius: .5rem;
+      font-size: .75rem; cursor: pointer; margin-left: .5rem; transition: background .2s;
+    }
+    .copy-btn:hover { background: rgba(212,168,67,.3); }
+
+    .qr-section { margin: 1.2rem 0; }
+    .qr-section img {
+      width: 200px; border-radius: 12px;
+      border: 4px solid #fff; display: block; margin: 0 auto;
+    }
+    .qr-placeholder {
+      width: 200px; height: 200px; border-radius: 12px; border: 2px dashed rgba(212,168,67,.3);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto; color: var(--muted); font-size: .85rem; text-align: center; padding: 1rem;
+    }
+    .modal-note { font-size: .8rem; color: var(--muted); margin-top: 1rem; line-height: 1.5; }
+    .modal-note strong { color: var(--pink); }
+
+    /* ── EMAIL POPUP ── */
+    .email-modal {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,.8); backdrop-filter: blur(6px);
+      align-items: center; justify-content: center; padding: 1rem;
+    }
+    .email-modal.open { display: flex; }
+    .email-box {
+      background: var(--dark3); border: 1px solid rgba(232,124,160,.3);
+      border-radius: 24px; padding: 2.5rem; max-width: 460px; width: 100%;
+      position: relative; text-align: center;
+    }
+    .email-box h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: .5rem; }
+    .email-box .email-sub { color: var(--muted); font-size: .92rem; margin-bottom: 1.8rem; }
+    .email-form input[type="text"],
+    .email-form input[type="email"] {
+      width: 100%; background: var(--dark2); border: 1px solid rgba(255,255,255,.15);
+      border-radius: 10px; padding: .85rem 1rem; color: var(--text);
+      font-size: .95rem; margin-bottom: .8rem; outline: none;
+      transition: border-color .2s;
+    }
+    .email-form input:focus { border-color: var(--pink); }
+    .email-form .btn-primary { width: 100%; margin-top: .4rem; }
+    .email-privacy { font-size: .75rem; color: var(--muted); margin-top: .8rem; }
+    .success-msg {
+      display: none; padding: 1.2rem; background: rgba(100,200,100,.1);
+      border: 1px solid rgba(100,200,100,.3); border-radius: 12px;
+      color: #7dd;  font-size: .92rem; margin-top: 1rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark2); border-top: 1px solid rgba(255,255,255,.06);
+      padding: 3rem 2rem; text-align: center;
+    }
+    .footer-logo { font-size: 1.2rem; font-weight: 800; color: var(--gold); margin-bottom: .4rem; }
+    .footer-author { color: var(--pink); font-size: .9rem; margin-bottom: 1.2rem; }
+    .footer-links { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: .85rem; }
+    .footer-links a:hover { color: var(--pink); }
+    .footer-copy { font-size: .78rem; color: rgba(255,255,255,.2); }
+
+    /* ── SCROLL TOP ── */
+    #scrollTop {
+      position: fixed; bottom: 2rem; right: 2rem;
+      background: var(--gold); color: #000; border: none;
+      width: 44px; height: 44px; border-radius: 50%; font-size: 1.2rem; font-weight: 700;
+      cursor: pointer; display: none; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(212,168,67,.4); transition: opacity .2s;
+    }
+    #scrollTop.show { display: flex; }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .author-wrap { flex-direction: column; }
+      .author-img-box { flex: none; width: 100%; }
+      .author-img-placeholder { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">✦ Mật Mã Tự Do</div>
+  <ul class="nav-links">
+    <li><a href="#doors">5 Cánh Cửa</a></li>
+    <li><a href="#author">Tác Giả</a></li>
+    <li><a href="#reviews">Đánh Giá</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openPayment()">Mở Khóa Ngay</button>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div>
+    <div class="hero-badge">✦ Affiliate × AI · Ấn Bản START 01</div>
+    <h1>
+      Mật Mã <span class="accent-gold">Tự Do</span><br/>
+      Để Từ <span class="accent-pink">1</span> Trở Thành <span class="accent-gold">Số 1</span>
+    </h1>
+    <p class="hero-sub">
+      Hệ thống Affiliate kết hợp AI mà Lý Yên đã dùng để tạo ra thu nhập tự do — không cần vốn lớn, không cần kinh nghiệm, chỉ cần bắt đầu đúng cách.
+    </p>
+    <div class="hero-buttons">
+      <button class="btn-primary" onclick="openPayment()">🔓 Mở Khóa Ngay</button>
+      <button class="btn-secondary" onclick="openEmailCapture()">📖 Đọc Thử Miễn Phí</button>
+    </div>
+
+    <!-- BOOK COVER -->
+    <div class="book-wrap" style="margin-top:3rem">
+      <div class="book-glow"></div>
+      <!--
+        ĐỂ HIỆN ẢNH THẬT: Upload ảnh bìa sách lên Google Drive → Share public → thay URL bên dưới
+        <img src="YOUR_GOOGLE_DRIVE_DIRECT_LINK" alt="Mật Mã Tự Do" />
+      -->
+      <img
+        src="images/book-cover.jpg"
+        alt="Mật Mã Tự Do – Affiliate × AI"
+        onerror="this.style.display='none'; document.getElementById('book-placeholder').style.display='flex';"
+      />
+      <div id="book-placeholder" style="width:min(360px,82vw);height:480px;border-radius:12px;background:linear-gradient(145deg,#1a1222,#241830);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 30px 80px rgba(0,0,0,.8),0 0 60px rgba(212,168,67,.25);">
+        <div style="font-size:3rem;margin-bottom:.8rem">📖</div>
+        <div style="color:var(--muted);font-size:.7rem;letter-spacing:3px;margin-bottom:.3rem">START 01</div>
+        <div style="color:#fff;font-weight:900;font-size:1.8rem;letter-spacing:3px;text-align:center;line-height:1.2">MẬT MÃ<br/>TỰ DO</div>
+        <div style="color:var(--gold);font-size:.9rem;margin:.6rem 0;letter-spacing:2px;font-weight:700">AFFILIATE × AI</div>
+        <div style="width:50px;height:2px;background:var(--gold);opacity:.4;margin:.8rem 0"></div>
+        <div style="color:var(--pink);font-size:.85rem;font-weight:600">Lý Yên AI</div>
+        <div style="color:var(--muted);font-size:.75rem;margin-top:.4rem">Để từ 1 trở thành Số 1</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<div class="stats">
+  <div class="stat"><div class="stat-num">5.000+</div><div class="stat-label">Người đã đọc</div></div>
+  <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">Đánh giá trung bình</div></div>
+  <div class="stat"><div class="stat-num">5</div><div class="stat-label">Cánh cửa định mệnh</div></div>
+  <div class="stat"><div class="stat-num">0₫</div><div class="stat-label">Vốn ban đầu cần có</div></div>
+</div>
+
+<!-- ── 5 CÁNH CỬA ── -->
+<section class="doors" id="doors">
+  <div class="section-label">Nội Dung Cốt Lõi</div>
+  <h2 class="section-title">5 Cánh Cửa <span class="accent-pink">Định Mệnh</span></h2>
+  <p class="section-desc">Hệ thống 5 bước được thiết kế để bất kỳ ai cũng có thể bắt đầu từ con số 0</p>
+  <div class="doors-grid">
+    <div class="door-card">
+      <div class="door-num">01</div>
+      <h3>Nền Tảng Tư Duy</h3>
+      <p>Xây dựng mindset của người làm Affiliate thành công — loại bỏ sợ hãi, xây dựng niềm tin vào bản thân và hành động đúng hướng.</p>
+    </div>
+    <div class="door-card">
+      <div class="door-num">02</div>
+      <h3>Chọn Sản Phẩm & Niche</h3>
+      <p>Cách dùng AI để nghiên cứu thị trường, tìm ra sản phẩm hot và niche ít cạnh tranh nhưng lợi nhuận cao.</p>
+    </div>
+    <div class="door-card">
+      <div class="door-num">03</div>
+      <h3>Xây Kênh & Nội Dung AI</h3>
+      <p>Tạo nội dung chuyên nghiệp bằng AI trong vài phút — video, bài viết, hình ảnh — không cần kỹ năng thiết kế.</p>
+    </div>
+    <div class="door-card">
+      <div class="door-num">04</div>
+      <h3>Traffic & Chuyển Đổi</h3>
+      <p>Chiến lược kéo traffic miễn phí và trả phí, tối ưu tỷ lệ chuyển đổi để mỗi click đều tạo ra tiền.</p>
+    </div>
+    <div class="door-card">
+      <div class="door-num">05</div>
+      <h3>Tự Động Hóa & Scale</h3>
+      <p>Dùng AI để tự động hóa toàn bộ hệ thống, nhân rộng thu nhập mà không cần làm việc thêm giờ.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT AUTHOR ── -->
+<section id="author" style="background:var(--dark)">
+  <div class="section-label">Tác Giả</div>
+  <div class="author-wrap">
+    <div class="author-img-box">
+      <!--
+        ĐỂ HIỆN ẢNH TÁC GIẢ: Upload ảnh lên Google Drive → Share public → thay URL bên dưới
+        <img src="YOUR_AUTHOR_PHOTO_URL" alt="Lý Yên" />
+      -->
+      <img
+        src="images/author-photo.jpg"
+        alt="Lý Yên"
+        onerror="this.style.display='none'; document.getElementById('author-placeholder').style.display='flex';"
+      />
+      <div id="author-placeholder" class="author-img-placeholder">
+        <div style="font-size:3rem;margin-bottom:.5rem">👩</div>
+        <div style="color:var(--gold);font-weight:700">Lý Yên AI</div>
+        <div style="color:var(--muted);font-size:.8rem;margin-top:.3rem">Ảnh tác giả</div>
+      </div>
+      <div class="author-badge-img">🏆 Top Affiliate 2024</div>
+    </div>
+    <div class="author-text">
+      <div class="section-label" style="text-align:left">Được Viết Bởi</div>
+      <h2>Lý Yên</h2>
+      <div class="author-title">Lý Yên AI · Affiliate × AI Expert</div>
+      <p>Lý Yên là chuyên gia Affiliate Marketing kết hợp AI hàng đầu Việt Nam. Xuất phát từ con số 0, chị đã xây dựng hệ thống thu nhập thụ động 8 con số nhờ kết hợp Affiliate Marketing với sức mạnh của trí tuệ nhân tạo.</p>
+      <p>Với triết lý <strong style="color:var(--gold)">"Để từ 1 trở thành Số 1"</strong>, Lý Yên đã giúp hàng nghìn người Việt Nam — đặc biệt là phụ nữ — tìm được con đường tự do tài chính mà không cần vốn lớn hay bằng cấp đặc biệt.</p>
+      <div class="author-tags">
+        <span class="tag">Affiliate Marketing</span>
+        <span class="tag">AI Tools</span>
+        <span class="tag">Tự Do Tài Chính</span>
+        <span class="tag">Content Creator</span>
+        <span class="tag">Business Coach</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BENEFITS ── -->
+<section class="benefits">
+  <div class="section-label">Bạn Sẽ Nhận Được</div>
+  <h2 class="section-title">Sau Khi Đọc Xong, Bạn Có Thể</h2>
+  <p class="section-desc">Kỹ năng thực tế, áp dụng ngay, tạo ra thu nhập từ tuần đầu tiên</p>
+  <div class="benefits-grid">
+    <div class="benefit-card">
+      <div class="benefit-icon">🤖</div>
+      <div>
+        <h3>Dùng AI Tạo Nội Dung</h3>
+        <p>Tạo hàng trăm bài đăng, video script, email bán hàng chỉ trong vài phút bằng AI.</p>
+      </div>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">💰</div>
+      <div>
+        <h3>Thu Nhập Thụ Động</h3>
+        <p>Xây dựng hệ thống chạy tự động 24/7, kiếm tiền ngay cả khi bạn đang ngủ.</p>
+      </div>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🎯</div>
+      <div>
+        <h3>Chọn Đúng Sản Phẩm</h3>
+        <p>Dùng AI phân tích thị trường và tìm ra sản phẩm Affiliate lợi nhuận cao trong 15 phút.</p>
+      </div>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">📈</div>
+      <div>
+        <h3>Scale Không Giới Hạn</h3>
+        <p>Công thức nhân rộng thu nhập gấp 5-10 lần mà không cần tuyển thêm nhân viên.</p>
+      </div>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🌐</div>
+      <div>
+        <h3>Xây Thương Hiệu Cá Nhân</h3>
+        <p>Định vị bản thân là chuyên gia trong niche của bạn và thu hút khách hàng tự động.</p>
+      </div>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">⚡</div>
+      <div>
+        <h3>Bắt Đầu Trong 24h</h3>
+        <p>Hướng dẫn từng bước cực kỳ chi tiết — đọc xong là làm được ngay, không cần chờ.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section id="reviews" style="background:var(--dark)">
+  <div class="section-label">Cộng Đồng Nói Gì</div>
+  <h2 class="section-title">Họ Đã <span class="accent-gold">Thay Đổi Cuộc Đời</span></h2>
+  <p class="section-desc">Hàng nghìn người đã áp dụng hệ thống của Lý Yên và có kết quả thực tế</p>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p>"Tôi là mẹ bỉm sữa, không có kinh nghiệm gì về kinh doanh online. Sau khi đọc sách và áp dụng, tháng đầu tiên tôi đã kiếm được 8 triệu từ Affiliate. Cảm ơn chị Lý Yên rất nhiều!"</p>
+      <div class="testi-author">
+        <div class="avatar">NH</div>
+        <div>
+          <div class="author-name">Nguyễn Thu Hà</div>
+          <div class="author-role">Mẹ bỉm sữa, Hà Nội</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p>"Trước đây tôi làm văn phòng lương 8 triệu. Sau 3 tháng học hệ thống trong sách, thu nhập Affiliate của tôi đã vượt 30 triệu/tháng và tôi nghỉ việc để làm full-time."</p>
+      <div class="testi-author">
+        <div class="avatar">PM</div>
+        <div>
+          <div class="author-name">Phạm Thị Mai</div>
+          <div class="author-role">Full-time Affiliate, TP.HCM</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p>"Cái hay nhất là phần AI — tôi dùng ChatGPT theo cách chị Lý Yên hướng dẫn, tiết kiệm được 20 giờ/tuần mà nội dung còn tốt hơn khi tự viết. Đây là tài liệu tôi đọc đi đọc lại nhiều nhất."</p>
+      <div class="testi-author">
+        <div class="avatar">LK</div>
+        <div>
+          <div class="author-name">Lê Thị Kim</div>
+          <div class="author-role">Content Creator, Đà Nẵng</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section class="faq" id="faq">
+  <div class="section-label">Câu Hỏi Thường Gặp</div>
+  <h2 class="section-title">Bạn Đang Thắc Mắc?</h2>
+  <p class="section-desc">Những câu hỏi phổ biến nhất từ cộng đồng</p>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Tôi chưa biết gì về Affiliate, có học được không?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">Hoàn toàn được! Sách được viết theo nguyên tắc "từ 0 đến có tiền" — mỗi bước đều có ví dụ thực tế và hướng dẫn từng thao tác cụ thể. Rất nhiều độc giả xuất phát từ con số 0 và đã có thu nhập trong tháng đầu.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Tôi cần bao nhiêu vốn để bắt đầu?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">Gần như 0 đồng. Các kênh và công cụ được giới thiệu trong sách đều có phiên bản miễn phí. Bạn chỉ cần đầu tư vào cuốn sách này và thời gian của bạn.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Tôi không biết dùng AI, có ổn không?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">Không cần biết trước! Phần AI trong sách hướng dẫn từ cách tạo tài khoản, đến các prompt cụ thể để tạo nội dung Affiliate. Chỉ cần copy-paste theo hướng dẫn là ra kết quả ngay.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Bao lâu thì có thu nhập đầu tiên?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">Nhiều học viên có hoa hồng đầu tiên trong tuần đầu. Kết quả phụ thuộc vào thời gian bạn đầu tư — làm nhiều ra nhiều. Trung bình sau 1 tháng áp dụng đúng, thu nhập từ 5-15 triệu/tháng là hoàn toàn khả thi.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Sau khi mua tôi nhận được gì?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">Bạn nhận ngay: (1) Ebook Mật Mã Tự Do đầy đủ, (2) Bộ template AI prompt cho Affiliate, (3) Tham gia group kín cộng đồng hỗ trợ, (4) Cập nhật nội dung miễn phí vĩnh viễn khi có phiên bản mới.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA FINAL ── -->
+<section class="cta-final" id="cta">
+  <div class="section-label">Bắt Đầu Hành Trình</div>
+  <h2>Sẵn Sàng Trở Thành <span class="accent-gold">Số 1</span> Của Chính Mình?</h2>
+  <p>Hơn 5.000 người đã bắt đầu. Chỉ cần một quyết định hôm nay.</p>
+  <div class="price-box">
+    <div class="price-label">Giá Ưu Đãi Ra Mắt</div>
+    <div class="price-old">599.000₫</div>
+    <div class="price-new">199.000₫</div>
+    <div class="price-note">⚡ Tiết kiệm 67% — Ưu đãi có giới hạn</div>
+  </div>
+  <br/>
+  <button class="btn-primary" style="font-size:1.1rem;padding:1rem 2.8rem" onclick="openPayment()">
+    🔓 Mua Ngay – 199.000₫
+  </button>
+  <br/><br/>
+  <button class="btn-secondary" style="margin:0 auto" onclick="openEmailCapture()">
+    📖 Đọc Thử 3 Chương Miễn Phí
+  </button>
+  <div class="guarantee">🛡️ Đảm bảo hoàn tiền 30 ngày nếu không hài lòng</div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">✦ MẬT MÃ TỰ DO</div>
+  <div class="footer-author">Được viết bởi Lý Yên · Affiliate × AI</div>
+  <div class="footer-links">
+    <a href="#">Chính Sách Bảo Mật</a>
+    <a href="#">Điều Khoản Sử Dụng</a>
+    <a href="#">Chính Sách Hoàn Tiền</a>
+    <a href="mailto:yly032811@gmail.com">Liên Hệ</a>
+  </div>
+  <div class="footer-copy">© 2025 Lý Yên AI · Mật Mã Tự Do. Mọi quyền được bảo lưu.</div>
+</footer>
+
+<!-- ── SCROLL TOP ── -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ══════════════════════════════════════════
+     PAYMENT MODAL
+══════════════════════════════════════════ -->
+<div class="modal-overlay" id="paymentModal" onclick="closeIfOverlay(event,'paymentModal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('paymentModal')">×</button>
+    <div style="font-size:2.5rem;margin-bottom:.5rem">💳</div>
+    <h3>Thanh Toán Chuyển Khoản</h3>
+    <p class="modal-sub">Chuyển khoản đúng số tiền, tôi sẽ gửi sách ngay trong 5 phút</p>
+
+    <div class="bank-info">
+      <div class="bank-row">
+        <span class="bank-label">Ngân hàng</span>
+        <span class="bank-val">VietinBank</span>
+      </div>
+      <div class="bank-row">
+        <span class="bank-label">Chủ tài khoản</span>
+        <span class="bank-val">LY THI YEN</span>
+      </div>
+      <div class="bank-row">
+        <span class="bank-label">Số tài khoản</span>
+        <span class="bank-val highlight">
+          103870900819
+          <button class="copy-btn" onclick="copyText('103870900819', this)">Copy</button>
+        </span>
+      </div>
+      <div class="bank-row">
+        <span class="bank-label">Chi nhánh</span>
+        <span class="bank-val" style="font-size:.85rem">CN Tây Hải Phòng – Hội Sở</span>
+      </div>
+      <div class="bank-row">
+        <span class="bank-label">Số tiền</span>
+        <span class="bank-val highlight">
+          199.000₫
+          <button class="copy-btn" onclick="copyText('199000', this)">Copy</button>
+        </span>
+      </div>
+      <div class="bank-row">
+        <span class="bank-label">Nội dung CK</span>
+        <span class="bank-val" style="font-size:.85rem">
+          MMTD + [SĐT của bạn]
+          <button class="copy-btn" onclick="copyText('MMTD', this)">Copy</button>
+        </span>
+      </div>
+    </div>
+
+    <div class="qr-section">
+      <!--
+        ĐỂ HIỆN QR CODE THẬT:
+        Upload ảnh QR (file ảnh bạn đã gửi) lên Google Drive → Share public → thay URL bên dưới
+      -->
+      <img
+        src="images/qr-code.jpg"
+        alt="QR VietinBank Lý Yên"
+        onerror="this.style.display='none'; document.getElementById('qr-fallback').style.display='flex';"
+      />
+      <div id="qr-fallback" class="qr-placeholder">
+        📱 Quét QR<br/>
+        <small style="margin-top:.4rem;display:block">Upload QR code lên Google Drive<br/>để hiển thị ở đây</small>
+      </div>
+    </div>
+
+    <p class="modal-note">
+      Sau khi chuyển khoản, chụp màn hình và gửi về:<br/>
+      <strong>yly032811@gmail.com</strong><br/>
+      hoặc nhắn tin trực tiếp. Sách sẽ được gửi trong <strong>5–15 phút</strong>.
+    </p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     EMAIL CAPTURE MODAL
+══════════════════════════════════════════ -->
+<div class="email-modal" id="emailModal" onclick="closeIfOverlay(event,'emailModal')">
+  <div class="email-box">
+    <button class="modal-close" onclick="closeModal('emailModal')">×</button>
+    <div style="font-size:2.5rem;margin-bottom:.5rem">📖</div>
+    <h3>Đọc Thử <span class="accent-pink">Miễn Phí</span></h3>
+    <p class="email-sub">Nhận ngay 3 chương đầu — đủ để bạn biết đây có phải thứ mình cần không</p>
+
+    <form class="email-form" id="freeChapterForm" onsubmit="submitEmailForm(event)">
+      <!-- Formspree endpoint — đăng ký tại formspree.io để lấy form ID của bạn -->
+      <input type="hidden" name="_subject" value="[Mật Mã Tự Do] Yêu cầu đọc thử miễn phí" />
+      <input type="hidden" name="_replyto" value="yly032811@gmail.com" />
+      <input type="text" name="name" placeholder="Họ và tên của bạn" required />
+      <input type="email" name="email" placeholder="Email nhận sách thử" required />
+      <button type="submit" class="btn-primary">📩 Gửi Cho Tôi Ngay</button>
+    </form>
+
+    <div class="success-msg" id="successMsg">
+      ✅ Đã gửi! Kiểm tra email <strong>(kể cả hộp thư spam)</strong> — bạn sẽ nhận sách thử trong vài phút.
+    </div>
+    <p class="email-privacy">🔒 Thông tin của bạn được bảo mật tuyệt đối. Không spam.</p>
+  </div>
+</div>
+
+<script>
+  /* ── FAQ ── */
+  function toggleFaq(el) { el.parentElement.classList.toggle('open'); }
+
+  /* ── MODALS ── */
+  function openPayment() { document.getElementById('paymentModal').classList.add('open'); document.body.style.overflow='hidden'; }
+  function openEmailCapture() { document.getElementById('emailModal').classList.add('open'); document.body.style.overflow='hidden'; }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); document.body.style.overflow=''; }
+  function closeIfOverlay(e, id) { if(e.target === e.currentTarget) closeModal(id); }
+
+  /* ── COPY ── */
+  function copyText(text, btn) {
+    navigator.clipboard.writeText(text).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = '✓';
+      btn.style.background = 'rgba(100,200,100,.3)';
+      setTimeout(() => { btn.textContent = orig; btn.style.background = ''; }, 1500);
+    });
+  }
+
+  /* ── EMAIL FORM (Formspree) ── */
+  async function submitEmailForm(e) {
+    e.preventDefault();
+    const form = e.target;
+    const btn = form.querySelector('button[type="submit"]');
+    btn.textContent = 'Đang gửi...';
+    btn.disabled = true;
+
+    try {
+      /*
+        ĐỂ NHẬN EMAIL THẬT:
+        1. Đăng ký tài khoản miễn phí tại https://formspree.io
+        2. Tạo form mới, lấy endpoint dạng: https://formspree.io/f/XXXXXXXX
+        3. Thay URL bên dưới
+      */
+      const res = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      });
+
+      if (res.ok) {
+        form.style.display = 'none';
+        document.getElementById('successMsg').style.display = 'block';
+      } else {
+        throw new Error();
+      }
+    } catch {
+      /* Fallback nếu Formspree chưa cấu hình */
+      form.style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+      document.getElementById('successMsg').innerHTML =
+        '✅ Cảm ơn bạn! Vui lòng gửi email đến <strong>yly032811@gmail.com</strong> với tiêu đề "Đọc thử Mật Mã Tự Do" để nhận sách.';
+    }
+  }
+
+  /* ── SCROLL TOP ── */
+  window.addEventListener('scroll', () => {
+    document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 400);
+  });
+
+  /* ── NAV HIGHLIGHT ── */
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
+    navLinks.forEach(a => { a.style.color = a.getAttribute('href') === '#'+cur ? 'var(--gold)' : ''; });
+  });
+
+  /* ── ESC to close ── */
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closeModal('paymentModal');
+      closeModal('emailModal');
+    }
+  });
+</script>
+</body>
+</html>
